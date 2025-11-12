@@ -110,12 +110,13 @@ class _TeamItem extends StatelessWidget {
       ),
       child: Row(
         children: [
+          // 🔵 Ícono circular (corregido)
           Container(
             width: 45,
             height: 45,
-            decoration: BoxDecoration(
-              color: const Color(0xFF1e3a5f),
-              borderRadius: BorderRadius.circular(8),
+            decoration: const BoxDecoration(
+              color: Color(0xFF1e3a5f),
+              shape: BoxShape.circle, // ← AQUÍ el cambio importante
             ),
             child: Icon(
               icon,
@@ -136,11 +137,11 @@ class _TeamItem extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   subtitle,
                   style: const TextStyle(
-                    color: Color(0xFF999),
+                    color: Color(0xFF999999),
                     fontSize: 11,
                     fontWeight: FontWeight.w400,
                   ),
@@ -154,6 +155,7 @@ class _TeamItem extends StatelessWidget {
     );
   }
 }
+  
 
 class _AvatarGroupTeam extends StatelessWidget {
   final List<String> avatarPaths;

@@ -48,47 +48,54 @@ class FoldersSection extends StatelessWidget {
                 ),
               ],
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 45,
-                  height: 45,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1e3a5f),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(
-                    Icons.folder,
-                    color: Colors.white,
-                    size: 22,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Dribble Shots',
-                        style: TextStyle(
-                          color: Colors.black87,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
+                Row(
+                  children: [
+                    Container(
+                      width: 45,
+                      height: 45,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1e3a5f),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Created 28 Feb, 2020',
-                        style: TextStyle(
-                          color: Color(0xFF999),
-                          fontSize: 11,
-                          fontWeight: FontWeight.w400,
-                        ),
+                      child: const Icon(
+                        Icons.folder,
+                        color: Colors.white,
+                        size: 22,
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Dribble Shots',
+                            style: TextStyle(
+                              color: Colors.black87,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Created 28 Feb, 2020',
+                            style: TextStyle(
+                              color: Color(0xFF999999),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // _AvatarGroup(),
+                  ],
                 ),
-                _AvatarGroup(),
+                const SizedBox(height: 12),
+                _AvatarListRow(),
               ],
             ),
           ),
@@ -98,20 +105,37 @@ class FoldersSection extends StatelessWidget {
   }
 }
 
-class _AvatarGroup extends StatelessWidget {
+// class _AvatarGroup extends StatelessWidget {
+//   @override
+//   Widget build(BuildContext context) {
+//     return Row(
+//       children: [
+//         _Avatar(
+//           imagePath: 'assets/images/avatar1.jpg',
+//           offset: 0,
+//         ),
+//         _Avatar(
+//           imagePath: 'assets/images/avatar2.jpg',
+//           offset: -8,
+//         ),
+//       ],
+//     );
+//   }
+// }
+
+class _AvatarListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        _Avatar(
-          imagePath: 'assets/images/avatar1.jpg',
-          offset: 0,
-        ),
-        _Avatar(
-          imagePath: 'assets/images/avatar2.jpg',
-          offset: -8,
-        ),
-      ],
+    return SizedBox(
+      height: 28,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(left: 0, child: _SmallAvatar(imagePath: 'assets/images/avatar1.jpg')),
+          Positioned(left: 18, child: _SmallAvatar(imagePath: 'assets/images/avatar2.jpg')),
+          Positioned(left: 36, child: _SmallAvatar(imagePath: 'assets/images/avatar3.jpg')),
+        ],
+      ),
     );
   }
 }
@@ -157,6 +181,40 @@ class _Avatar extends StatelessWidget {
               );
             },
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SmallAvatar extends StatelessWidget {
+  final String imagePath;
+
+  const _SmallAvatar({required this.imagePath});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 28,
+      height: 28,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: const Color(0xFFEEE), width: 1.5),
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          imagePath,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              color: const Color(0xFFDDD),
+              child: const Icon(
+                Icons.person,
+                size: 12,
+                color: Color(0xFF999),
+              ),
+            );
+          },
         ),
       ),
     );
